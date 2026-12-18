@@ -1,0 +1,617 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>¡Feliz Navidad, Gabriela! 🎄 Regalo Sorpresa</title>
+  <meta name="description" content="Un regalo sorpresa te espera bajo el árbol. De parte de Alejandro y Daniela.">
+  <meta property="og:title" content="¡Feliz Navidad, Gabriela! 🎄">
+  <meta property="og:description" content="Un regalo sorpresa te espera bajo el árbol. De parte de Alejandro y Daniela.">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎄</text></svg>">
+  <style>
+    :root {
+      --primary-gold: #d4af37;
+      --gold-light: #f5e6a0;
+      --gold-dark: #aa771c;
+      --xmas-red: #c8102e;
+      --xmas-red-light: #ff5a6e;
+      --xmas-green: #1f7a4d;
+      --pine-light: #7ee2a8;
+      --card-bg: rgba(10, 38, 28, 0.95);
+      --text-light: #f8fafc;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: radial-gradient(circle at center, #14452f 0%, #061811 100%);
+      color: var(--text-light);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Background twinkles */
+    .stars {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 1;
+      background: radial-gradient(2px 2px at 20px 30px, #ffffff, rgba(0,0,0,0)),
+                  radial-gradient(2px 2px at 40px 70px, rgba(255,255,255,0.8), rgba(0,0,0,0)),
+                  radial-gradient(1px 1px at 90px 40px, #ffffff, rgba(0,0,0,0)),
+                  radial-gradient(2px 2px at 160px 120px, #ffd700, rgba(0,0,0,0)),
+                  radial-gradient(1.5px 1.5px at 230px 190px, #fff, rgba(0,0,0,0)),
+                  radial-gradient(2px 2px at 300px 80px, #ff5a6e, rgba(0,0,0,0));
+      background-repeat: repeat;
+      background-size: 350px 350px;
+      opacity: 0.5;
+    }
+
+    #snowCanvas, #confettiCanvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+    }
+    #snowCanvas { z-index: 2; }
+    #confettiCanvas { z-index: 999; }
+
+    .container {
+      position: relative;
+      z-index: 10;
+      max-width: 680px;
+      width: 100%;
+      text-align: center;
+    }
+
+    /* Garland of lights */
+    .garland {
+      display: flex;
+      justify-content: space-between;
+      padding: 0 18px;
+      margin: -52px 0 26px;
+      position: relative;
+    }
+    .garland::before {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 2px;
+      height: 14px;
+      border-bottom: 2px solid rgba(245, 230, 160, 0.45);
+      border-radius: 0 0 50% 50%;
+    }
+    .bulb {
+      width: 12px;
+      height: 18px;
+      border-radius: 50% 50% 50% 50% / 40% 40% 60% 60%;
+      margin-top: 10px;
+      position: relative;
+      animation: twinkle 1.6s infinite ease-in-out;
+    }
+    .bulb::before {
+      content: "";
+      position: absolute;
+      top: -5px;
+      left: 3px;
+      width: 6px;
+      height: 6px;
+      background: #8a7a45;
+      border-radius: 2px;
+    }
+    .bulb:nth-child(4n+1) { background: var(--xmas-red-light); color: var(--xmas-red-light); }
+    .bulb:nth-child(4n+2) { background: var(--gold-light); color: var(--gold-light); animation-delay: 0.4s; }
+    .bulb:nth-child(4n+3) { background: var(--pine-light); color: var(--pine-light); animation-delay: 0.8s; }
+    .bulb:nth-child(4n+4) { background: #7dd3fc; color: #7dd3fc; animation-delay: 1.2s; }
+    .bulb:nth-child(odd) { margin-top: 14px; }
+
+    @keyframes twinkle {
+      0%, 100% { opacity: 1; box-shadow: 0 0 12px 3px currentColor; }
+      50% { opacity: 0.35; box-shadow: 0 0 2px 0 currentColor; }
+    }
+
+    /* Gift Intro Box */
+    .teaser-card {
+      background: var(--card-bg);
+      border: 2px solid var(--primary-gold);
+      border-radius: 24px;
+      padding: 40px 24px;
+      margin-top: 30px;
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.6), 0 0 25px rgba(212, 175, 55, 0.2);
+      transition: all 0.5s ease;
+    }
+
+    .gift-icon {
+      font-size: 80px;
+      margin-bottom: 20px;
+      display: inline-block;
+      cursor: pointer;
+      animation: bounce 2s infinite ease-in-out;
+      filter: drop-shadow(0 0 15px rgba(212, 175, 55, 0.6));
+    }
+
+    @keyframes bounce {
+      0%, 100% { transform: translateY(0) scale(1) rotate(0deg); }
+      25% { transform: translateY(-6px) scale(1.04) rotate(-4deg); }
+      50% { transform: translateY(-12px) scale(1.08) rotate(0deg); }
+      75% { transform: translateY(-6px) scale(1.04) rotate(4deg); }
+    }
+
+    .teaser-title {
+      font-size: 32px;
+      font-weight: 800;
+      color: var(--gold-light);
+      letter-spacing: 1px;
+      margin-bottom: 12px;
+      text-transform: uppercase;
+    }
+
+    .teaser-subtitle {
+      font-size: 18px;
+      color: #d1e7dc;
+      line-height: 1.5;
+      margin-bottom: 30px;
+    }
+
+    .btn-reveal {
+      background: linear-gradient(135deg, #e0283f 0%, #9e0b22 100%);
+      color: #fff;
+      border: 2px solid var(--primary-gold);
+      padding: 16px 36px;
+      font-size: 20px;
+      font-weight: 700;
+      border-radius: 50px;
+      cursor: pointer;
+      box-shadow: 0 8px 25px rgba(200, 16, 46, 0.45);
+      transition: all 0.3s ease;
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .btn-reveal:hover {
+      transform: translateY(-3px) scale(1.03);
+      box-shadow: 0 12px 30px rgba(212, 175, 55, 0.55);
+      background: linear-gradient(135deg, #ff4058 0%, #c8102e 100%);
+    }
+
+    /* Revealed Voucher */
+    .reveal-content {
+      display: none;
+      animation: fadeInZoom 0.8s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+    }
+
+    @keyframes fadeInZoom {
+      from { opacity: 0; transform: scale(0.9) translateY(20px); }
+      to   { opacity: 1; transform: scale(1) translateY(0); }
+    }
+
+    .voucher-card {
+      background: linear-gradient(165deg, rgba(18, 62, 43, 0.97) 0%, rgba(7, 28, 20, 0.98) 100%);
+      border: 3px solid var(--primary-gold);
+      border-radius: 28px;
+      padding: 40px 28px;
+      box-shadow: 0 20px 50px rgba(0,0,0,0.8), 0 0 35px rgba(212, 175, 55, 0.3);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .voucher-card::before {
+      content: "";
+      position: absolute;
+      inset: 10px;
+      border: 1px dashed rgba(212, 175, 55, 0.4);
+      border-radius: 20px;
+      pointer-events: none;
+    }
+
+    /* Corner holly */
+    .holly {
+      position: absolute;
+      font-size: 30px;
+      opacity: 0.9;
+      pointer-events: none;
+    }
+    .holly.tl { top: 14px; left: 18px; transform: rotate(-20deg); }
+    .holly.tr { top: 14px; right: 18px; transform: rotate(20deg) scaleX(-1); }
+
+    .badge-xmas {
+      display: inline-block;
+      background: linear-gradient(90deg, #d4af37, #f5e6a0);
+      color: #0b2a1f;
+      font-weight: 800;
+      font-size: 14px;
+      padding: 6px 18px;
+      border-radius: 20px;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      margin-bottom: 15px;
+    }
+
+    .voucher-headline {
+      font-size: 34px;
+      font-weight: 900;
+      color: var(--gold-light);
+      margin-bottom: 8px;
+      line-height: 1.2;
+    }
+
+    .voucher-tagline {
+      font-size: 19px;
+      color: #a7c4b5;
+      margin-bottom: 25px;
+    }
+
+    .gift-main-box {
+      background: rgba(255, 255, 255, 0.05);
+      border: 1px solid rgba(212, 175, 55, 0.3);
+      border-radius: 18px;
+      padding: 22px;
+      margin-bottom: 25px;
+    }
+
+    .gift-main-box h3 {
+      font-size: 24px;
+      color: var(--xmas-red-light);
+      margin-bottom: 6px;
+    }
+
+    .gift-date {
+      font-size: 17px;
+      font-weight: 600;
+      color: var(--gold-light);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+    }
+
+    .gift-note {
+      margin-top: 10px;
+      font-size: 15px;
+      color: #d1e7dc;
+    }
+
+    /* Feature Grid */
+    .perks-list {
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      text-align: left;
+      margin-bottom: 30px;
+    }
+
+    .perk-item {
+      display: flex;
+      align-items: flex-start;
+      gap: 15px;
+      background: rgba(255, 255, 255, 0.04);
+      padding: 14px 18px;
+      border-radius: 14px;
+      border-left: 4px solid var(--primary-gold);
+    }
+    .perk-item:nth-child(even) { border-left-color: var(--xmas-red); }
+
+    .perk-icon {
+      font-size: 26px;
+      line-height: 1;
+    }
+
+    .perk-text h4 {
+      font-size: 17px;
+      color: var(--text-light);
+      margin-bottom: 3px;
+    }
+
+    .perk-text p {
+      font-size: 14px;
+      color: #a7c4b5;
+      line-height: 1.4;
+    }
+
+    .personal-message {
+      font-style: italic;
+      color: #e2efe8;
+      font-size: 17px;
+      line-height: 1.5;
+      padding: 15px;
+      border-top: 1px solid rgba(212, 175, 55, 0.2);
+      margin-bottom: 20px;
+    }
+
+    .signature {
+      font-size: 22px;
+      font-weight: 700;
+      color: var(--gold-light);
+      letter-spacing: 0.5px;
+    }
+
+    @media (max-width: 480px) {
+      .teaser-card, .voucher-card {
+        padding: 30px 16px;
+      }
+      .teaser-title, .voucher-headline {
+        font-size: 26px;
+      }
+      .gift-icon {
+        font-size: 65px;
+      }
+      .btn-reveal {
+        padding: 14px 28px;
+        font-size: 18px;
+      }
+      .garland { margin-top: -42px; padding: 0 8px; }
+      .bulb:nth-child(n+11) { display: none; }
+      .holly { font-size: 22px; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .gift-icon, .bulb { animation: none; }
+    }
+  </style>
+</head>
+<body>
+  <div class="stars"></div>
+  <canvas id="snowCanvas"></canvas>
+  <canvas id="confettiCanvas"></canvas>
+
+  <div class="container">
+    <!-- Teaser Card -->
+    <div id="teaserCard" class="teaser-card">
+      <div class="garland" aria-hidden="true">
+        <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+        <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+        <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+        <span class="bulb"></span><span class="bulb"></span>
+      </div>
+      <div class="gift-icon" onclick="revealGift()">🎁</div>
+      <h1 class="teaser-title">¡Sorpresa de Navidad para Gabriela!</h1>
+      <p class="teaser-subtitle">
+        Alejandro y Daniela te dejaron un regalo muy especial bajo el árbol.<br>
+        Toca el botón para descubrir de qué se trata.
+      </p>
+      <button class="btn-reveal" onclick="revealGift()">
+        <span>Abrir mi regalo</span> 🎄
+      </button>
+    </div>
+
+    <!-- Revealed Voucher -->
+    <div id="revealContent" class="reveal-content">
+      <div class="voucher-card">
+        <span class="holly tl" aria-hidden="true">🌿</span>
+        <span class="holly tr" aria-hidden="true">🌿</span>
+        <div class="badge-xmas">🎄 Certificado de Regalo Oficial 🎄</div>
+        <h2 class="voucher-headline">¡FELIZ NAVIDAD, GABRIELA!</h2>
+        <p class="voucher-tagline">De parte de Alejandro y Daniela con todo nuestro cariño</p>
+
+        <div class="gift-main-box">
+          <h3>✈️ Estadía VIP en Abu Dhabi</h3>
+          <div class="gift-date">
+            <span>📅 Segunda quincena de Abril</span>
+          </div>
+          <p class="gift-note">👨‍👧 ¡Te sumas al viaje de papá: la familia reunida!</p>
+        </div>
+
+        <div class="perks-list">
+          <div class="perk-item">
+            <div class="perk-icon">🏡</div>
+            <div class="perk-text">
+              <h4>Hospedaje en casa de Dani y Ale</h4>
+              <p>Tu propio hogar en Abu Dhabi con pensión completa, cariño familiar y atención de lujo.</p>
+            </div>
+          </div>
+
+          <div class="perk-item">
+            <div class="perk-icon">🏛️</div>
+            <div class="perk-text">
+              <h4>Entradas a Museos y Sitios Culturales</h4>
+              <p>Visita guiada al Louvre Abu Dhabi, el majestuoso palacio Qasr Al Watan y los tesoros de la capital.</p>
+            </div>
+          </div>
+
+          <div class="perk-item">
+            <div class="perk-icon">🎢</div>
+            <div class="perk-text">
+              <h4>Pase a los Parques Temáticos</h4>
+              <p>Acceso a las atracciones de clase mundial en Yas Island: Ferrari World, SeaWorld y Warner Bros.</p>
+            </div>
+          </div>
+
+          <div class="perk-item">
+            <div class="perk-icon">🏙️</div>
+            <div class="perk-text">
+              <h4>Un Día Completo en Dubái</h4>
+              <p>Excursión exclusiva para admirar el Burj Khalifa, el Dubai Mall, las fuentes danzantes y la Marina.</p>
+            </div>
+          </div>
+        </div>
+
+        <div class="personal-message">
+          "¡Estamos contando los días para recibirte junto a papá, festejar en familia y compartir recuerdos inolvidables!"
+        </div>
+
+        <div class="signature">
+          ¡Feliz Navidad! Con todo nuestro amor, Dani & Ale ❤️
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // Jingle bells chime (Web Audio)
+    function playChime() {
+      try {
+        const AudioContext = window.AudioContext || window.webkitAudioContext;
+        if (!AudioContext) return;
+        const ctx = new AudioContext();
+        const E5 = 659.25, G5 = 783.99, C5 = 523.25, D5 = 587.33;
+        // "Jingle bells, jingle bells, jingle all the way" (public domain melody)
+        const melody = [
+          [E5, 1], [E5, 1], [E5, 2],
+          [E5, 1], [E5, 1], [E5, 2],
+          [E5, 1], [G5, 1], [C5, 1.5], [D5, 0.5], [E5, 4]
+        ];
+        const beat = 0.2;
+        let t = ctx.currentTime + 0.05;
+        melody.forEach(([freq, len]) => {
+          const dur = len * beat;
+          [1, 2].forEach((mult, i) => {         // fundamental + soft bell overtone
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = i === 0 ? 'triangle' : 'sine';
+            osc.frequency.setValueAtTime(freq * mult, t);
+            const vol = i === 0 ? 0.18 : 0.05;
+            gain.gain.setValueAtTime(vol, t);
+            gain.gain.exponentialRampToValueAtTime(0.001, t + Math.max(dur, 0.35) + 0.25);
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(t);
+            osc.stop(t + Math.max(dur, 0.35) + 0.3);
+          });
+          t += dur;
+        });
+      } catch (e) {
+        console.log("Audio not supported or blocked");
+      }
+    }
+
+    // Gentle, continuous snowfall
+    (function snow() {
+      const canvas = document.getElementById('snowCanvas');
+      const ctx = canvas.getContext('2d');
+      const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+      let flakes = [];
+
+      function resize() {
+        canvas.width = window.innerWidth;
+        canvas.height = window.innerHeight;
+        const count = Math.min(140, Math.round(canvas.width * canvas.height / 9000));
+        flakes = Array.from({ length: count }, () => ({
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height,
+          r: Math.random() * 2.6 + 0.8,
+          vy: Math.random() * 0.8 + 0.4,
+          drift: Math.random() * Math.PI * 2,
+          a: Math.random() * 0.5 + 0.4
+        }));
+      }
+
+      function draw() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        flakes.forEach(f => {
+          if (!reduce) {
+            f.drift += 0.01;
+            f.y += f.vy;
+            f.x += Math.sin(f.drift) * 0.5;
+            if (f.y > canvas.height + 5) { f.y = -5; f.x = Math.random() * canvas.width; }
+          }
+          ctx.beginPath();
+          ctx.arc(f.x, f.y, f.r, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(255,255,255,${f.a})`;
+          ctx.fill();
+        });
+        if (!reduce) requestAnimationFrame(draw);
+      }
+
+      window.addEventListener('resize', resize);
+      resize();
+      draw();
+    })();
+
+    // Festive confetti burst on reveal
+    function startConfetti() {
+      const canvas = document.getElementById('confettiCanvas');
+      const ctx = canvas.getContext('2d');
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+
+      const particles = [];
+      const colors = ['#d4af37', '#f5e6a0', '#c8102e', '#ff5a6e', '#1f7a4d', '#7ee2a8', '#ffffff'];
+
+      for (let i = 0; i < 160; i++) {
+        particles.push({
+          x: Math.random() * canvas.width,
+          y: Math.random() * canvas.height - canvas.height,
+          size: Math.random() * 8 + 4,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          star: Math.random() < 0.25,
+          vx: Math.random() * 4 - 2,
+          vy: Math.random() * 4 + 3,
+          rotation: Math.random() * 360,
+          rotationSpeed: Math.random() * 6 - 3
+        });
+      }
+
+      function drawStar(size) {
+        ctx.beginPath();
+        for (let i = 0; i < 10; i++) {
+          const r = i % 2 === 0 ? size : size / 2.4;
+          const ang = (Math.PI / 5) * i - Math.PI / 2;
+          ctx.lineTo(Math.cos(ang) * r, Math.sin(ang) * r);
+        }
+        ctx.closePath();
+        ctx.fill();
+      }
+
+      let frameCount = 0;
+      function render() {
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+        particles.forEach(p => {
+          p.x += p.vx;
+          p.y += p.vy;
+          p.rotation += p.rotationSpeed;
+
+          ctx.save();
+          ctx.translate(p.x, p.y);
+          ctx.rotate((p.rotation * Math.PI) / 180);
+          ctx.fillStyle = p.color;
+          if (p.star) drawStar(p.size * 0.8);
+          else ctx.fillRect(-p.size / 2, -p.size / 2, p.size, p.size * 0.6);
+          ctx.restore();
+
+          if (p.y > canvas.height) {
+            p.y = -10;
+            p.x = Math.random() * canvas.width;
+          }
+        });
+
+        frameCount++;
+        if (frameCount < 400) {
+          requestAnimationFrame(render);
+        } else {
+          ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
+      }
+      render();
+    }
+
+    function revealGift() {
+      playChime();
+      document.getElementById('teaserCard').style.display = 'none';
+      document.getElementById('revealContent').style.display = 'block';
+      window.scrollTo({ top: 0 });
+      startConfetti();
+    }
+
+    window.addEventListener('resize', () => {
+      const canvas = document.getElementById('confettiCanvas');
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    });
+  </script>
+</body>
+</html>
