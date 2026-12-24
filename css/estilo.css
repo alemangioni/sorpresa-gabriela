@@ -168,13 +168,18 @@ button { cursor: pointer; }
 #avion { animation: llega 9s ease-out both; }
 @keyframes llega { from { transform: translate(-560px, 130px); } }
 
+#bajar { position: absolute; z-index: 2; left: 50%; bottom: max(18px, env(safe-area-inset-bottom)); transform: translateX(-50%); display: flex; align-items: center; gap: 12px; min-height: 50px; padding: 8px 24px; border: 0; border-radius: 25px; background: #fff; color: var(--rosa-osc); font-size: 19px; font-weight: 700; white-space: nowrap; box-shadow: 0 4px 0 #8f2f45; }
+#bajar:hover { background: var(--rosa-claro); }
+#bajar svg { width: 18px; animation: baja 1.100s ease-in-out infinite alternate; }
+@keyframes baja { from { transform: translateY(-3px); } to { transform: translateY(5px); } }
 .arena { background: #c9566a; padding: clamp(36px, 7vw, 80px) max(5vw, 16px); }
 .pase { display: flex; max-width: 940px; margin: auto; border-radius: 14px; overflow: hidden; background: #fff; }
 .pase .cuerpo { flex: 1; padding: clamp(20px, 4vw, 38px); }
 .pase h2 { font: 700 clamp(30px, 5.500vw, 46px)/1.050 var(--cartel); color: var(--rosa-osc); }
-.ruta { display: flex; align-items: center; gap: clamp(12px, 3vw, 32px); margin: 20px 0; padding: 16px 0; border-block: 2px dashed #e2b9c6; font-size: clamp(23px, 4.500vw, 38px); font-weight: 700; line-height: 1.100; }
-.ruta small { display: block; font-size: 15px; font-weight: 500; color: var(--gris); margin-bottom: 4px; }
-.ruta svg { width: clamp(30px, 6vw, 48px); flex: none; color: var(--rosa); }
+.incluye { list-style: none; display: grid; grid-template-columns: repeat(4, 1fr); gap: 8px; margin: 20px 0; padding: 18px 0; border-block: 2px dashed #e2b9c6; text-align: center; font-size: clamp(15px, 2.200vw, 20px); font-weight: 600; line-height: 1.150; }
+.incluye svg { display: block; width: clamp(38px, 6vw, 54px); margin: 0 auto 8px; fill: var(--rosa); }
+.incluye .hueco { fill: #fff; }
+.incluye .linea { fill: none; stroke: var(--rosa); stroke-width: 2.500; stroke-linecap: round; }
 .pase dl { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); gap: 14px 22px; }
 .pase dt { font-size: 15px; color: var(--gris); }
 .pase dd { font-size: 19px; font-weight: 600; line-height: 1.250; }

@@ -317,6 +317,7 @@ function parte() {
   const m = Math.max(1, Math.round(E.seg / 60)), p = Object.values(E.pistas).reduce((a, b) => a + b, 0);
   $("#parte").textContent = `Alta firmada en ${m} ${m === 1 ? "minuto" : "minutos"}, ${p === 0 ? "sin pedir ninguna interconsulta" : p === 1 ? "con una interconsulta" : `con ${p} interconsultas`}.`;
 }
+$("#bajar").onclick = () => $(".arena").scrollIntoView({ behavior: calmo ? "auto" : "smooth" });
 $("#reiniciar").onclick = () => { if (confirm("¿Empezar la guardia de nuevo? Se borra el avance.")) { E = nuevo(); guardar(); location.reload(); } };
 
 /* Confeti de pastillas y estrellas */
